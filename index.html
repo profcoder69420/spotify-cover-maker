@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playlist Cover Generator</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <div class="tabs">
+        <button class="tab active" data-tab="1">Colors Customisation</button>
+        <button class="tab" data-tab="2">This is ___</button>
+        <button class="tab" data-tab="3">brat</button>
+      </div>
+
+      <div class="main">
+        <div class="controls">
+          <!-- DESIGN 1 -->
+          <div id="panel1" class="panel active">
+            <h3>Colors Customisation</h3>
+
+            <label>Title</label>
+            <input id="d1-title" placeholder="My Playlist" />
+
+            <label>Background Type</label>
+            <div class="row">
+              <div class="chip active" id="solidBtn">Solid</div>
+              <div class="chip" id="gradBtn">Gradient</div>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <label>Choose Color #1</label>
+                <input
+                  type="color"
+                  id="d1-c1"
+                  value="#ff6b6b"
+                  style="height: 40px; width: 40px"
+                />
+              </div>
+
+              <div id="gradBox">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <label>Choose Color #2</label>
+                  <div style="display: flex">
+                    <input
+                      type="color"
+                      id="d1-c2"
+                      value="#6c5ce7"
+                      style="height: 40px; width: 40px"
+                    />
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <label> Gradient Type</label>
+                  <div class="row">
+                    <div class="chip active" id="linearBtn">Linear</div>
+                    <div class="chip" id="radialBtn">Radial</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DESIGN 2 -->
+          <div id="panel2" class="panel">
+            <h3>This Is ___</h3>
+            <label>Title</label>
+            <input id="d2-text" placeholder="Artist Name" />
+            <label>Upload Image</label>
+            <input type="file" id="imgUpload" />
+          </div>
+
+          <!-- DESIGN 3 -->
+          <div id="panel3" class="panel">
+            <h3>brat</h3>
+            <label>Title</label>
+            <input id="d3-text" placeholder="brat" />
+          </div>
+
+          <button id="downloadBtn">Download PNG</button>
+        </div>
+
+        <div class="preview">
+          <div class="cover design1" id="d1">
+            <div id="d1Title">My Playlist</div>
+          </div>
+
+          <div class="cover design2 hidden" id="d2">
+            <div class="d2-top">
+              <img src="img/This-Is-Playlist.png" />
+            </div>
+            <div class="d2-middle" id="d2Text">An Example</div>
+            <div class="d2-bottom">
+              <img id="inserthere" src="img/Untitled.png" alt="" />
+              <img id="croppedImg" />
+            </div>
+          </div>
+
+          <div class="cover design3 hidden" id="d3">
+            <div class="d3-text" id="d3Text">brat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal">
+      <div class="modal-box">
+        <img id="cropImage" style="max-width: 100%" />
+        <div
+          style="
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+          "
+        >
+          <button id="cancel">Cancel</button>
+          <button id="apply">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
